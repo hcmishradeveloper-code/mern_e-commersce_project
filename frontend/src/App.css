@@ -1,0 +1,134 @@
+.main-route {
+  margin:20px;
+}
+
+.logo {
+  width:45px;
+  float:left;
+  border-radius: 50%;
+  margin-top:3px;
+  margin-left:10px;
+}
+.nav-ul li {
+  display:inline-block;
+  padding:10px;
+ 
+}
+.nav-ul li a {
+  color:#fff;
+  padding:5px;
+  text-decoration: none;
+}
+.nav-ul {
+  padding:5px;
+  margin:0;
+  background-color: rgb(36, 140, 181);
+}
+.nav-right {
+  text-align: right;
+}
+
+.footer {
+  position: absolute;
+  bottom:0;
+  text-align: center;
+  width:100%;
+  background-color:rgb(36, 140, 181); ;
+}
+
+.register, .add-product{
+  margin-left: 30%;
+}
+.register h2, .add-product h2 {
+  margin-left:4rem;
+}
+
+.input-box {
+  display: block;
+  margin:25px;
+  padding: 7px;
+  width:300px;
+  border:1px solid skyblue;
+  border-radius: 6px;
+}
+
+.invalid-input {
+  color:red;
+  margin-top:-24px;
+  display:block;
+  margin-left:26px;
+}
+
+.product-list {
+  text-align: center;
+  margin-top:30px;
+}
+.list-head {
+  font-size: 14px;
+  font-weight: 700;
+
+}
+
+.product-list ul li {
+  display: inline-block;
+  border: 1px solid rgb(41, 127, 207);
+  padding: 5px;
+  width: 150px;
+
+}
+.product-list ul {
+  margin:0;
+}
+
+.signup-btn, .addProduct-btn {
+   margin-left: 8.2rem;
+   padding: 5px 10px;
+   font-size: 16px;
+   border-radius: 8px;
+   color:#fff;
+   background-color: #3790a9;
+   border: 1px solid blueviolet;
+   cursor:pointer;
+}
+.signup-btn:hover {
+  background-color: #8fc7d7;
+}
+
+
+
+
+
+.App-logo {
+  height: 40vmin;
+  text-align:center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
