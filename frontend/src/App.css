@@ -27,6 +27,9 @@
 .nav-right {
   text-align: right;
 }
+.li-right {
+  float:right;
+}
 
 .footer {
   position: absolute;
@@ -80,6 +83,15 @@
   margin:0;
 }
 
+.search-product-box {
+  width: 350px;
+  margin: 20px;
+  height: 30px;
+  border: 1px solid rgb(31, 118, 152);
+  padding-left: 10px;
+  border-radius: 8px;
+}
+
 .signup-btn, .addProduct-btn {
    margin-left: 8.2rem;
    padding: 5px 10px;
@@ -95,12 +107,30 @@
 }
 
 
-
-
-
 .App-logo {
   height: 40vmin;
   text-align:center;
+}
+
+.profile-box {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+    background-color: #f9f9f9;
+    font-family: Arial, sans-serif;
+}
+
+.heading-style {
+    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.text-style {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #555;
 }
 
 @media (prefers-reduced-motion: no-preference) {

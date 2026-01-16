@@ -8,6 +8,7 @@ import Login from './conponent/Login';
 import AddProduct from './conponent/AddProduct';
 import ProductList from './conponent/ProductList';
 import UpdateProduct from './conponent/UpdateProduct';
+import Profile from './conponent/Profile';
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
         <Route path="/" element={<ProductList/>}/>
         <Route path="/add" element={<AddProduct/>}/>
         <Route path="/update/:id" element={<UpdateProduct/>}/>
-        <Route path="/profile" element={<h1>Profilet</h1>}/>
+        <Route path="/profile" element={<Profile/>}/>
         <Route path="/logout" element={<h1>Logout</h1>}/>
         </Route>
         <Route path="/signup" element = {<SingUp/>}/>

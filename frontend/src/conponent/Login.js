@@ -24,9 +24,12 @@ function Login(){
             })
             res = await res.json();
             console.log(res)
-            if(res.name){
-               localStorage.setItem("user", JSON.stringify(res))
+            if(res.auth){
+               localStorage.setItem("user", JSON.stringify(res.user))
+               localStorage.setItem("token", JSON.stringify(res.auth))
                navigate("/")
+            } else {
+                alert('Something went wrong, Please enter correct details ')
             }
         }
 
@@ -36,7 +39,7 @@ function Login(){
             <h2>Login Form</h2>
             <input className="input-box" type="email" placeholder="Enter Email" name="email" value={email} onChange={(e)=>setEamil(e.target.value)}/>
             <input className="input-box" type='password' placeholder="Enter Password" name="password" value={password} onChange={(e)=>setPassword(e.target.value)}/>
-            <button className="signup-btn" type="button" onClick={loginHandler}>Sign Up</button>
+            <button className="signup-btn" type="button" onClick={loginHandler}>Login</button>
         </div>
     )
 }

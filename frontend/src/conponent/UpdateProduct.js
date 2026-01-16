@@ -16,7 +16,11 @@ function UpdateProduct(){
     },[id])
 
     const getProductDetail=async(id)=>{
-       let result = await fetch("http://localhost:4200/product/"+id);
+       let result = await fetch("http://localhost:4200/product/"+id, {
+        headers:{
+            authorization:`bearer ${JSON.parse(localStorage.getItem('token'))}`
+        }
+       });
        result = await result.json()
        if(result){
         setName(result.name)
@@ -34,7 +38,8 @@ function UpdateProduct(){
             method:'put',
             body:JSON.stringify({name, price, category, company, userId}),
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                authorization:`bearer ${JSON.parse(localStorage.getItem('token'))}`
             }
         })
         result = await result.json()

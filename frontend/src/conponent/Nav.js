@@ -18,9 +18,9 @@ const navigate = useNavigate();
                 <ul className='nav-ul'>
                  <li><Link to="/">Products</Link></li>
                  <li><Link to="/add">Add Product</Link></li>
-                 {/* <li><Link to="/update/:id">Update Product</Link></li> */}
+                 <li><Link to="/update/:id">Update Product</Link></li>
                  <li><Link to="/profile">Profile</Link></li>
-                 <li><Link to="/signup" onClick={logoutHandler}>Logout ({JSON.parse(auth).name})</Link></li>
+                 <li className='li-right'><Link to="/signup" onClick={logoutHandler}>Logout ({JSON.parse(auth).name})</Link></li>
                 </ul>
                 :
                 <ul className='nav-ul nav-right'>

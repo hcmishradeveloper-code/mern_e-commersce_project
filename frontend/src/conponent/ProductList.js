@@ -10,7 +10,11 @@ function ProductList(){
   }, [])
 
    const productListHandlre=async()=>{
-      let response = await fetch("http://localhost:4200/products");
+      let response = await fetch("http://localhost:4200/products", {
+        headers:{
+            authorization:`bearer ${JSON.parse(localStorage.getItem('token'))}`
+        }
+      });
       response = await response.json()
       if(response){
         setProducts(response)
@@ -19,7 +23,10 @@ function ProductList(){
 
    const deleteProduct=async(id)=>{
         let result = await fetch("http://localhost:4200/product/"+id, {
-            method:'delete'
+            method:'delete',
+            headers:{
+            authorization:`bearer ${JSON.parse(localStorage.getItem('token'))}`
+        },
         })
         result = await result.json()
         if(result){
@@ -31,9 +38,27 @@ function ProductList(){
       navigate("/update/"+id)
    }
 
+   const searchHandler= async(event)=>{
+    let key = event.target.value;
+    if(key){
+    let result = await fetch("http://localhost:4200/search/"+key, {
+        headers:{
+            authorization:`bearer ${JSON.parse(localStorage.getItem('token'))}`
+        }
+    });
+    result = await result.json()
+    if(result){
+        setProducts(result)
+    }
+    }else {
+        productListHandlre()
+    }
+   }
+
     return(
         <div className='product-list'>
             <h1>Product List</h1>
+            <input className='search-product-box' type="text" placeholder='Search Product' onChange={searchHandler}/> 
             <ul className='list-head'>
                 <li>S No.</li>
                 <li>Product Name</li>
@@ -42,7 +67,7 @@ function ProductList(){
                 <li>Company</li>
                 <li>Operation</li>
             </ul>
-            {products && products.map((product, index)=> (
+            {products.length > 0 ? products?.map((product, index)=> (
              <ul key={product._id}>
                 <li >{index+1}</li>
                 <li>{product.name}</li>
@@ -51,7 +76,9 @@ function ProductList(){
                 <li>{product.company}</li>
                 <li><button onClick={()=>deleteProduct(product._id)}>Delete</button> <button onClick={()=>updateHandler(product._id)}>Update</button></li>
             </ul> 
-            ))}
+            ))
+            : <h2>No Result Found</h2>
+        }
         </div>
     )
 }
